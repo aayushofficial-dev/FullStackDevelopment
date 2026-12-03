@@ -129,6 +129,22 @@
         foreach ($products as $product) {
             echo $product["name"] . " - " . formatPrice($product["price"]) . "<br>";
         }
+
+        // Exercise 13: getProductsUnderPrice() function
+        function getProductsUnderPrice($products, $maxPrice) {
+            return array_filter($products, function ($item) use ($maxPrice) {
+                return $item["price"] <= $maxPrice;
+            });
+        }
+
+        $affordableProducts = getProductsUnderPrice($products, 1000);
+
+        echo "<br>Products Under or Equal to Rs. 1000:<br>";
+
+        foreach ($affordableProducts as $product) {
+            echo $product["name"] . " - " . formatPrice($product["price"]) . "<br>";
+        }
+
     ?>
 </body>
 </html>
