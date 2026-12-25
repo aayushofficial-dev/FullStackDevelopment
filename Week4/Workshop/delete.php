@@ -10,15 +10,14 @@ if ($id === false || $id < 1) {
     exit;
 }
 
-// Find course
+// Get course details.
 $stmt = $pdo->prepare(
-    "SELECT CourseID, CourseName
+    "SELECT CourseID, CourseName, Image
      FROM Course
      WHERE CourseID = :id"
 );
 
 $stmt->execute(['id' => $id]);
-
 $course = $stmt->fetch();
 
 if (!$course) {
@@ -28,21 +27,20 @@ if (!$course) {
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
     try {
-
         $stmt = $pdo->prepare(
             "DELETE FROM Course WHERE CourseID = :id"
         );
-
         $stmt->execute(['id' => $id]);
+
+        // Delete the uploaded image after deleting the record.
+        deleteCourseImage($course['Image']);
 
         header('Location: index.php');
         exit;
+
     } catch (PDOException $e) {
-
         error_log($e->getMessage());
-
         $error = 'This course could not be deleted.';
     }
 }
@@ -51,37 +49,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Course - BIC Learning Hub</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>BIC Learning Hub</h1>
-        <nav>
-            <a href="index.php">Home</a>
-        </nav>
-    </header>
+<header>
+    <h1>BIC Learning Hub</h1>
+    <nav>
+        <a href="index.php">Home</a>
+    </nav>
+</header>
 
-    <main class="container">
-        <h2>Delete Course</h2>
-        <?php if ($error): ?>
-            <p class="error"><?= escape($error) ?></p>
-        <?php endif; ?>
-        <p>
-            Are you sure you want to delete
-            <strong><?= escape($course['CourseName']) ?></strong>?
-        </p>
-        <form method="post">
-            <button type="submit">Yes, Delete</button>
-            <a href="index.php">Cancel</a>
-        </form>
-    </main>
+<main class="container">
+    <h2>Delete Course</h2>
+    <?php if ($error): ?>
+        <p class="error"><?= escape($error) ?></p>
+    <?php endif; ?>
+    <p>
+        Are you sure you want to delete
+        <strong><?= escape($course['CourseName']) ?></strong>?
+    </p>
+    <form method="post">
+        <button type="submit">Yes, Delete</button>
+        <a href="index.php">Cancel</a>
+    </form>
+</main>
 </body>
-
 </html>

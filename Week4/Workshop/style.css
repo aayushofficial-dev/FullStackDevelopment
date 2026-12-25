@@ -212,3 +212,73 @@ footer a {
     flex-direction: column;
   }
 }
+
+
+/* Search and filter */
+
+#courses form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#courses form input,
+#courses form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+/* Course actions */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+
+/* Pagination */
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 25px;
+}
+
+.pagination a {
+    display: inline-block;
+    padding: 8px 14px;
+    text-decoration: none;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.pagination a.active {
+    background-color: #222;
+    color: white;
+}
+
+
+/* Form errors */
+
+.errors {
+    color: #dc2626;
+    margin-bottom: 15px;
+}
+
+.error {
+    color: #dc2626;
+}
+
+
+/* Uploaded image preview */
+
+.card img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}
